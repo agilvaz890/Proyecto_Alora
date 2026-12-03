@@ -40,6 +40,20 @@ services:
       - web_network
     restart: always
 
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: frontend_vite
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "5173:5173"
+    networks:
+      - web_network
+    restart: always
+    command: sh -c "npm install && npm run build && tail -f /dev/null"
+
 volumes:
   database_data:
   phpmyadmin_data:
