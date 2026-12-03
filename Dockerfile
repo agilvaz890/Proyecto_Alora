@@ -71,11 +71,18 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
+# Habilitamos el módulo SSL en Apache
+RUN a2enmod ssl
+
+# Copiamos la configuración del VirtualHost SSL y lo activamos
+COPY ./config/alora-ssl.conf /etc/apache2/sites-available/alora-ssl.conf
+RUN a2dissite 000-default && a2ensite alora-ssl
+
 # Cambiamos de root al usuario www-data
 USER www-data
 
 # Ponemos el puerto 80 del contenedor en escucha
-EXPOSE 80
+EXPOSE 80 443
 
 # Levantamos el demonio de Apache
 CMD ["apachectl", "-D", "FOREGROUND"]

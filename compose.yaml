@@ -4,8 +4,10 @@ services:
     container_name: webserver
     volumes:
       - ./app:/var/www/html
+      - ./certs:/etc/letsencrypt:ro
     ports:
       - "80:80"
+      - "443:443"
     networks:
       - web_network
     restart: always
